@@ -12,7 +12,7 @@
       "pagesUrl": "https://klaushofrichter.github.io/christina.art/",
       "repoUrl": "https://github.com/klaushofrichter/christina.art",
       "lastUpdated": "2026-12-28T15:34:29Z",
-      "version": null,
+      "version": "2026.12.22.2",
       "summary": "The website of the watercolour painter Christina Schwarz, served at christinaschwarz.art: her works, one at a time and enlarged on a tap, recent and upcoming exhibitions, and a short about section with contact details. Muted and slow by design, and built for phones first."
     },
     {
@@ -20,7 +20,7 @@
       "pagesUrl": "https://klaushofrichter.github.io/smartbox-editor/",
       "repoUrl": "https://github.com/klaushofrichter/smartbox-editor",
       "lastUpdated": "2026-12-28T14:10:56Z",
-      "version": "0.1.0",
+      "version": "2026.12.11.6",
       "summary": "An editor for the SONICAKE Smart Box (QME-20) guitar multi-effects pedal that runs in the browser. Connect the pedal by USB, open the page in Chrome or Edge, and edit presets, effects, the signal chain and the pedal's settings, and keep backups. Nothing to install, and nothing leaves your computer."
     },
     {
@@ -28,7 +28,7 @@
       "pagesUrl": "https://klaushofrichter.github.io/ge150pro-editor/",
       "repoUrl": "https://github.com/klaushofrichter/ge150pro-editor",
       "lastUpdated": "2026-12-28T14:05:57Z",
-      "version": "0.1.0",
+      "version": "2026.11.30.1",
       "summary": "An editor for the Mooer GE150 Pro guitar multi-effects pedal that runs in the browser. Connect the pedal by USB, open the page in Chrome or Edge, and edit presets, effects and settings in real time, arrange the 200 preset slots, and keep backups. Nothing to install, and nothing leaves..."
     }
   ]
