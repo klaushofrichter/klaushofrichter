@@ -57,6 +57,10 @@ const emit = defineEmits<{
         </p>
       </div>
     </div>
+    <p class="intro">
+      These are my active apps that run on GitHub Pages. You can find my other apps and sites at
+      <a href="https://www.klaushofrichter.net/" target="_blank" rel="noopener" title="Open klaushofrichter.net">klaushofrichter.net</a>.
+    </p>
   </header>
 </template>
 
@@ -118,6 +122,15 @@ const emit = defineEmits<{
 .bio {
   margin: 4px 0;
   color: var(--color-text-muted);
+}
+
+.intro {
+  margin: var(--spacing-md) 0 0 0;
+  color: var(--color-text-muted);
+}
+
+.intro a {
+  color: var(--color-link);
 }
 
 .stats {
