@@ -28,6 +28,9 @@ jobs:
 
       - run: npm ci
 
+      # What the daily refresh lists, and the text on each card.
+      - run: npm run test:unit
+
       # Not `npm run build`: that begins with fetch-data, which shells out to
       # `gh api` and would rewrite src/assets/apps.json. The point here is to
       # check the code in the PR against the data already committed, without a

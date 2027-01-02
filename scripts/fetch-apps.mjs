@@ -1,6 +1,8 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { writeFileSync } from 'node:fs'
+import { extractSummaryFromReadme } from './readme-summary.mjs'
+import { selectRepos } from './select-repos.mjs'
 
 const OUTPUT_PATH = new URL('../src/assets/apps.json', import.meta.url)
 const USERNAME = 'klaushofrichter'
@@ -23,44 +25,6 @@ async function gh(endpoint, extraArgs = []) {
   const body = await ghRaw(endpoint, extraArgs)
   if (body === null) throw new Error(`gh api ${endpoint} failed`)
   return JSON.parse(body)
-}
-
-function extractSummaryFromReadme(readmeContent, repoDescription) {
-  const proseLines = []
-
-  for (const line of (readmeContent ?? '').split('\n')) {
-    const trimmed = line.trim()
-    // Skip headings
-    if (trimmed.startsWith('#')) continue
-    // Skip empty lines
-    if (trimmed === '') {
-      if (proseLines.length > 0) break // End of first paragraph
-      continue
-    }
-    // Skip HTML tags
-    if (/^<.*>$/.test(trimmed)) continue
-    // Skip lines that are only a link, an image, or a badge (a linked image)
-    if (/^!?\[.*\]\(.*\)$/.test(trimmed)) continue
-
-    proseLines.push(trimmed)
-  }
-
-  if (proseLines.length === 0) {
-    return repoDescription || 'No description available'
-  }
-
-  // Strip remaining markdown: bold, italic, inline code, links
-  const cleaned = proseLines
-    .join(' ')
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') // [text](url) -> text
-    .replace(/[*_]{1,2}([^*_]+)[*_]{1,2}/g, '$1') // bold/italic
-    .replace(/`([^`]+)`/g, '$1') // inline code
-
-  const words = cleaned.split(/\s+/)
-  if (words.length > 50) {
-    return words.slice(0, 50).join(' ') + '...'
-  }
-  return cleaned
 }
 
 function parseVersion(pkgJson) {
@@ -111,8 +75,8 @@ async function main() {
     bio: rawUser.bio,
   }
 
-  const pagesRepos = pages.flat().filter((r) => r.has_pages)
-  console.log(`Found ${pagesRepos.length} repos with GitHub Pages`)
+  const pagesRepos = selectRepos(pages.flat())
+  console.log(`Found ${pagesRepos.length} active repos with GitHub Pages`)
 
   const apps = (await Promise.all(pagesRepos.map(buildEntry))).filter(Boolean)
 

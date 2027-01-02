@@ -14,6 +14,7 @@ A Vue 3 single-page app that serves as a landing page listing all GitHub Pages-h
 | `npm run dev` | Start Vite dev server at `http://localhost:5173/klaushofrichter/` |
 | `npm run build` | Full production build: fetch-data, type-check (`vue-tsc`), Vite build |
 | `npx vue-tsc -b` | Type-check only — no network, no data fetch. Use this while iterating |
+| `npm run test:unit` | Test the selection and the summaries (`node --test scripts/`), no network |
 | `npm run test:e2e` | Run Playwright E2E tests (auto-starts dev server if not running) |
 | `npx playwright test -g "all apps rendered"` | Run a single test by title |
 | `npx playwright test --headed --debug` | Debug a test interactively |
@@ -24,7 +25,7 @@ There is no linter or formatter. The strict `tsconfig` flags (`noUnusedLocals`, 
 
 ## Architecture
 
-**Build-time data pipeline:** `scripts/fetch-apps.mjs` uses `gh api` to enumerate all public repos with GitHub Pages, skips repos containing a `.nobrowse` file, extracts summaries from READMEs (first prose paragraph, markdown stripped, capped at 50 words), versions from `package.json`, sorts by `pushed_at` descending, and writes everything to `src/assets/apps.json`. The per-repo lookups run concurrently (about 1 s total, versus about 10 s sequentially). This JSON is imported statically by the Vue app — there are no runtime API calls.
+**Build-time data pipeline:** `scripts/fetch-apps.mjs` uses `gh api` to enumerate all public, **active** repos with GitHub Pages (`scripts/select-repos.mjs`: archived ones are left out), skips repos containing a `.nobrowse` file, extracts summaries from READMEs (`scripts/readme-summary.mjs`: first prose paragraph, markdown and HTML comments stripped, capped at 50 words), versions from `package.json`, sorts by `pushed_at` descending, and writes everything to `src/assets/apps.json`. The per-repo lookups run concurrently (about 1 s total, versus about 10 s sequentially). This JSON is imported statically by the Vue app — there are no runtime API calls.
 
 **Vue component tree:**
 - `App.vue` — root; owns the dark-mode and show-details toggles (persisted to localStorage)
