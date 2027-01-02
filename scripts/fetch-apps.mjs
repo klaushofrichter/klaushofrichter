@@ -28,13 +28,12 @@ async function gh(endpoint, extraArgs = []) {
   return JSON.parse(body)
 }
 
-// One repo's entry, or null if it opts out with a .nobrowse file. The four
+// One repo's entry, or null if it opts out with a .nobrowse file. The three
 // lookups are independent, so they run together.
 async function buildEntry(repo) {
   const base = `/repos/${USERNAME}/${repo.name}`
-  const [nobrowse, pkgJson, readme, release] = await Promise.all([
+  const [nobrowse, readme, release] = await Promise.all([
     ghRaw(`${base}/contents/.nobrowse`),
-    ghRaw(`${base}/contents/package.json`, RAW),
     ghRaw(`${base}/readme`, RAW),
     ghRaw(`${base}/releases/latest`),
   ])
@@ -50,7 +49,7 @@ async function buildEntry(repo) {
     pagesUrl: `https://${USERNAME}.github.io/${repo.name}/`,
     repoUrl: repo.html_url,
     lastUpdated: repo.pushed_at,
-    version: appVersion(release === null ? null : JSON.parse(release), pkgJson),
+    version: appVersion(release === null ? null : JSON.parse(release)),
     summary: extractSummaryFromReadme(readme, repo.description),
   }
 }

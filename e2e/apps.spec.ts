@@ -41,6 +41,36 @@ test.describe('Pages Browser', () => {
     }
   })
 
+  test('the dark mode button switches, and the choice survives a reload', async ({ page }) => {
+    const html = page.locator('html')
+    await expect(html).not.toHaveClass(/dark/)
+    await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+    await expect(html).toHaveClass(/dark/)
+    await page.reload()
+    await expect(html).toHaveClass(/dark/)
+    await page.getByRole('button', { name: 'Switch to light mode' }).click()
+    await expect(html).not.toHaveClass(/dark/)
+  })
+
+  test('the avatar leads to klaushofrichter.net', async ({ page }) => {
+    await expect(page.locator('.avatar-link')).toHaveAttribute('href', 'https://www.klaushofrichter.net/')
+  })
+
+  test('every button and link has a tooltip, also in the lightbox', async ({ page }) => {
+    const without = () => page.locator('button:not([title]), a:not([title])')
+    await expect(without()).toHaveCount(0)
+    await page.locator('.details-toggle').click()
+    await page.locator('.app-card').first().click({ position: { x: 8, y: 8 } })
+    await expect(page.locator('.lightbox-card')).toBeVisible()
+    await expect(without()).toHaveCount(0)
+  })
+
+  test('versions have the format YYYY.MM.DD.N', async ({ page }) => {
+    for (const text of await page.locator('.app-card .version-badge').allTextContents()) {
+      expect(text).toMatch(/^v\d{4}\.\d{2}\.\d{2}\.\d+$/)
+    }
+  })
+
   test('links open in new tab', async ({ page }) => {
     const firstCard = page.locator('.app-card').first()
     const link = firstCard.locator('h2 a')

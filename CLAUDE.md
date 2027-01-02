@@ -25,11 +25,11 @@ There is no linter or formatter. The strict `tsconfig` flags (`noUnusedLocals`, 
 
 ## Architecture
 
-**Build-time data pipeline:** `scripts/fetch-apps.mjs` uses `gh api` to enumerate all public, **active** repos with GitHub Pages (`scripts/select-repos.mjs`: archived ones are left out), skips repos containing a `.nobrowse` file, extracts summaries from READMEs (`scripts/readme-summary.mjs`: first prose paragraph, markdown and HTML comments stripped, capped at 50 words), versions from the latest GitHub release or else `package.json` (`scripts/version.mjs`), sorts by `pushed_at` descending, and writes everything to `src/assets/apps.json`. The per-repo lookups run concurrently (about 1 s total, versus about 10 s sequentially). This JSON is imported statically by the Vue app — there are no runtime API calls.
+**Build-time data pipeline:** `scripts/fetch-apps.mjs` uses `gh api` to enumerate all public, **active** repos with GitHub Pages (`scripts/select-repos.mjs`: archived ones are left out), skips repos containing a `.nobrowse` file, extracts summaries from READMEs (`scripts/readme-summary.mjs`: first prose paragraph, markdown and HTML comments stripped, capped at 50 words), versions from the latest GitHub release (`scripts/version.mjs`: only our format `YYYY.MM.DD.N`; any other, like a placeholder in `package.json`, is not shown), sorts by `pushed_at` descending, and writes everything to `src/assets/apps.json`. The per-repo lookups run concurrently (about 1 s total, versus about 10 s sequentially). This JSON is imported statically by the Vue app — there are no runtime API calls.
 
 **Vue component tree:**
 - `App.vue` — root; owns the dark-mode and show-details toggles (persisted to localStorage)
-- `AppHeader.vue` — user profile display with avatar, name, app count, and toggle controls
+- `AppHeader.vue` — avatar (links to klaushofrichter.net), name, app count, and the two toggles (details, dark mode). Every button and link has a tooltip (`title`); the e2e suite checks that
 - `AppList.vue` — responsive CSS grid container
 - `AppCard.vue` — individual card with name, summary, version badge, relative date, links to Pages site and repo. With details off, a click opens the card's own lightbox (teleported to `<body>`) instead of the app
 

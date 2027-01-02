@@ -25,7 +25,7 @@ watch(darkMode, (val) => {
 
 <template>
   <div class="container">
-    <AppHeader :user="data.user" :app-count="data.apps.length" v-model:show-details="showDetails" @toggle-dark="darkMode = !darkMode" />
+    <AppHeader :user="data.user" :app-count="data.apps.length" v-model:show-details="showDetails" v-model:dark-mode="darkMode" />
     <AppList :apps="data.apps" :show-details="showDetails" />
   </div>
 </template>
