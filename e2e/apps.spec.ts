@@ -56,6 +56,12 @@ test.describe('Pages Browser', () => {
     await expect(page.locator('.avatar-link')).toHaveAttribute('href', 'https://www.klaushofrichter.net/')
   })
 
+  test('a sentence says what is listed, and where the other apps are', async ({ page }) => {
+    const intro = page.locator('.intro')
+    await expect(intro).toContainText('active apps that run on GitHub Pages')
+    await expect(intro.getByRole('link')).toHaveAttribute('href', 'https://www.klaushofrichter.net/')
+  })
+
   test('every button and link has a tooltip, also in the lightbox', async ({ page }) => {
     const without = () => page.locator('button:not([title]), a:not([title])')
     await expect(without()).toHaveCount(0)
