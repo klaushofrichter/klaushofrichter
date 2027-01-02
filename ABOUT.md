@@ -1,6 +1,6 @@
 # Pages Browser
 
-A Vue 3 landing page that lists all GitHub Pages-hosted apps for [klaushofrichter](https://github.com/klaushofrichter). The app fetches repository data via the GitHub CLI at build time and displays it as a responsive card grid.
+A Vue 3 landing page that lists the active (not archived) GitHub Pages-hosted apps of [klaushofrichter](https://github.com/klaushofrichter). The app fetches repository data via the GitHub CLI at build time and displays it as a responsive card grid.
 
 Live at: https://klaushofrichter.github.io/klaushofrichter/
 
@@ -10,7 +10,7 @@ Live at: https://klaushofrichter.github.io/klaushofrichter/
 - Responsive card grid (1 column on mobile, 2 on tablet, 3 on desktop)
 - Each card shows app name, summary extracted from README, version from `package.json`, relative update date, and links to the Pages site and GitHub repo
 - Cards sorted by most recently updated
-- Pre-build data fetching script using `gh` CLI
+- Pre-build data fetching script using `gh` CLI; the site rebuilds itself every day at 06:00 UTC
 - Playwright E2E test suite
 - Automated deployment to GitHub Pages via GitHub Actions
 
