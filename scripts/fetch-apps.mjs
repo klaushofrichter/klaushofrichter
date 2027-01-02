@@ -3,6 +3,7 @@ import { promisify } from 'node:util'
 import { writeFileSync } from 'node:fs'
 import { extractSummaryFromReadme } from './readme-summary.mjs'
 import { selectRepos } from './select-repos.mjs'
+import { appVersion } from './version.mjs'
 
 const OUTPUT_PATH = new URL('../src/assets/apps.json', import.meta.url)
 const USERNAME = 'klaushofrichter'
@@ -27,22 +28,15 @@ async function gh(endpoint, extraArgs = []) {
   return JSON.parse(body)
 }
 
-function parseVersion(pkgJson) {
-  try {
-    return JSON.parse(pkgJson).version || null
-  } catch {
-    return null
-  }
-}
-
-// One repo's entry, or null if it opts out with a .nobrowse file. The three
+// One repo's entry, or null if it opts out with a .nobrowse file. The four
 // lookups are independent, so they run together.
 async function buildEntry(repo) {
   const base = `/repos/${USERNAME}/${repo.name}`
-  const [nobrowse, pkgJson, readme] = await Promise.all([
+  const [nobrowse, pkgJson, readme, release] = await Promise.all([
     ghRaw(`${base}/contents/.nobrowse`),
     ghRaw(`${base}/contents/package.json`, RAW),
     ghRaw(`${base}/readme`, RAW),
+    ghRaw(`${base}/releases/latest`),
   ])
 
   if (nobrowse !== null) {
@@ -56,7 +50,7 @@ async function buildEntry(repo) {
     pagesUrl: `https://${USERNAME}.github.io/${repo.name}/`,
     repoUrl: repo.html_url,
     lastUpdated: repo.pushed_at,
-    version: pkgJson === null ? null : parseVersion(pkgJson),
+    version: appVersion(release === null ? null : JSON.parse(release), pkgJson),
     summary: extractSummaryFromReadme(readme, repo.description),
   }
 }
