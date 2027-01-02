@@ -77,6 +77,13 @@ test.describe('Pages Browser', () => {
     }
   })
 
+  test('a card with a version says when that was released', async ({ page }) => {
+    for (const app of appsData.apps) {
+      const date = page.locator('.app-card').filter({ hasText: app.name }).first().getByTestId('date')
+      await expect(date).toHaveText(app.version === null ? /^Updated / : /^Released /)
+    }
+  })
+
   test('links open in new tab', async ({ page }) => {
     const firstCard = page.locator('.app-card').first()
     const link = firstCard.locator('h2 a')

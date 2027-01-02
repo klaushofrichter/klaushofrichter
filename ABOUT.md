@@ -9,8 +9,8 @@ Live at: https://klaushofrichter.github.io/klaushofrichter/
 - User profile display with avatar, name, and app count
 - Light and dark mode, remembered in the browser
 - Responsive card grid (1 column on mobile, 2 on tablet, 3 on desktop)
-- Each card shows app name, summary extracted from README, version (latest GitHub release, `YYYY.MM.DD.N`), relative update date, and links to the Pages site and GitHub repo
-- Cards sorted by most recently updated
+- Each card shows app name, summary extracted from README, version (latest GitHub release, `YYYY.MM.DD.N`), relative release date, and links to the Pages site and GitHub repo
+- Cards sorted by most recently released
 - Pre-build data fetching script using `gh` CLI; the site rebuilds itself every day at 06:00 UTC
 - Playwright E2E test suite
 - Automated deployment to GitHub Pages via GitHub Actions

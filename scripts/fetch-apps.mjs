@@ -3,7 +3,7 @@ import { promisify } from 'node:util'
 import { writeFileSync } from 'node:fs'
 import { extractSummaryFromReadme } from './readme-summary.mjs'
 import { selectRepos } from './select-repos.mjs'
-import { appVersion } from './version.mjs'
+import { appRelease } from './version.mjs'
 
 const OUTPUT_PATH = new URL('../src/assets/apps.json', import.meta.url)
 const USERNAME = 'klaushofrichter'
@@ -48,8 +48,7 @@ async function buildEntry(repo) {
     name: repo.name,
     pagesUrl: `https://${USERNAME}.github.io/${repo.name}/`,
     repoUrl: repo.html_url,
-    lastUpdated: repo.pushed_at,
-    version: appVersion(release === null ? null : JSON.parse(release)),
+    ...appRelease(release === null ? null : JSON.parse(release), repo.pushed_at),
     summary: extractSummaryFromReadme(readme, repo.description),
   }
 }
@@ -73,7 +72,7 @@ async function main() {
 
   const apps = (await Promise.all(pagesRepos.map(buildEntry))).filter(Boolean)
 
-  // pushed_at is ISO 8601 UTC, which sorts correctly as text
+  // ISO 8601 UTC, which sorts correctly as text
   apps.sort((a, b) => b.lastUpdated.localeCompare(a.lastUpdated))
 
   writeFileSync(OUTPUT_PATH, JSON.stringify({ user, apps }, null, 2))

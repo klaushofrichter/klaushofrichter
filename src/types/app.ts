@@ -10,6 +10,7 @@ export interface AppEntry {
   name: string
   pagesUrl: string
   repoUrl: string
+  /** When the shown version was released; without a version, the repository's last push. */
   lastUpdated: string
   version: string | null
   summary: string
